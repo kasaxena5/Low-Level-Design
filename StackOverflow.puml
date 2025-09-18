@@ -1,0 +1,89 @@
+@startuml StackOverflow
+
+abstract class Post {
+    - Datetime datetimeStamp
+    - Guid userId
+    - string content
+    - int votes
+    - List<Comment> comments
+
+    + Post(string, Guid)
+    + bool IncrementVote(Guid)
+    + bool DecrementVote(Guid)
+    + Comment AddComment(Comment)
+}
+
+class Question {
+    - List<Tag> tags
+    - List<Answer> answers
+
+    + Question(string, Guid)
+    + Answer AddAnswer(Answer)
+}
+
+class Answer {
+    - List<Comment> comments
+
+    + Answer(string, Guid)
+}
+
+Post <|- Question
+Post <|- Answer
+
+class Comment {
+    - Datetime datetimeStamp
+    - Guid userId
+    - string content
+}
+
+Post *-- Comment
+
+class User {
+    - Guid userId
+    - int score
+
+    + int UpdateScore()
+}
+
+enum Tag {
+
+}
+
+Question o-- Tag
+
+class StackOverflowSystem {
+    - List<User> users
+    - List<Question> questions
+    - User loggedInUser
+
+    + User Login(Credentials credentials)
+    + Question PostQuestion(string, List<Tag>) 
+    + List<Question> Search(string, object)
+    + Answer PostAnswer(Question, string)
+    + Comment PostComment(Post, string)
+    + Vote(Post)
+}
+
+interface ISearch
+{
+    List<Question> Search(object)
+}
+
+class TagsSearch
+{
+}
+
+class KeywordsSearch
+{
+}
+
+class UserProfileSearch
+{
+
+}
+
+ISearch <|.. TagsSearch
+ISearch <|.. KeywordsSearch
+ISearch <|.. UserProfileSearch
+
+@enduml

@@ -1,0 +1,76 @@
+@startuml TaskManagementSystem
+
+interface ITaskState {
+    void Handle(Task task)
+}
+
+class PendingState {
+}
+
+class InProgressState {
+}
+
+class ClosedState {
+}
+
+ITaskState <|.. PendingState
+ITaskState <|.. InProgressState
+ITaskState <|.. ClosedState
+
+class Task {
+    - int id
+    - string title
+    - string description
+    - DateTime dueDate
+    - int priority
+    - ITaskState state
+    - User createdBy
+    - User assignedTo
+}
+
+Task *-- ITaskState
+
+class User {
+    - string userId
+}
+
+class SearchStrategy {
+    - List<IFilter> filters
+
+    + List<Task> Search(List<Task> tasks)
+}
+
+class SearchStrategyBuilder {
+    + SearchStrategyBuilder WithFilter(IFilter filter)
+    + SearchStrategy Build()
+}
+
+interface IFilter {
+    + List<Task> Filter(List<Task> tasks)
+}
+
+class PriorityFilter {
+    - Operator op
+    - int value
+}
+
+SearchStrategy *-- IFilter
+IFilter <|.. PriorityFilter
+
+class TaskManagementSystem {
+    - TaskManagementSystem instance
+
+    - Dictionary<string, User> users
+    - List<Task> tasks
+    
+    + TaskManagementSystem GetInstance()
+
+    + Task Create(string userId, string title, string description, DateTime dueDate, int priority)
+    + List<Task> Search(string query)
+    + Task Update(int id, string title, string description, DateTime dueDate, int priority)
+    + void AssignTo(string userid, int taskId)
+    + Task Delete(int id)
+}
+
+
+@enduml

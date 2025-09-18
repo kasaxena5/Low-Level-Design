@@ -1,0 +1,36 @@
+@startuml ParkingLot
+
+class ParkingSpot {
+    - int[] coordinates
+    - Vehicle vehicle
+
+    + bool Status()
+    + bool Occupy(Vehicle vehicle)
+    + bool Release(Vehicle vehicle)
+}
+
+class Vehicle {
+    - string licensePlateNumber
+}
+
+class Car {
+
+}
+
+class Motorcycle {
+
+}
+
+class ParkingLot {
+    - List<ParkingSpot> parkingSpots
+    
+    + ParkingLot(List<ParkingSpot> parkingSpots)
+    + bool OnEntry(Vehicle vehicle, int entryPoint)
+    + bool OnExit(Vehicle vehicle, int exitPoint)
+    + void Status()
+}
+
+Vehicle <|- Car
+Vehicle <|- Motorcycle
+
+@enduml

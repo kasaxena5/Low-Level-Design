@@ -1,0 +1,87 @@
+
+@startuml VendingMachine
+
+abstract class Money {
+    - int count 
+    - float valuation 
+
+    + Money(int count, float valuation)
+    + int GetCount()
+    + float GetValue()
+}
+
+class Coin {
+    + Coin(int count)
+}
+
+class Note {
+    + Note (int count)
+}
+
+Money <|- Coin
+Money <|- Note
+
+class Product {
+    - string name
+    - int code
+    - int quantity 
+    - float price
+    - lock productLock
+
+    + Product(string name, int code, float price)
+
+    + int GetCode()
+    + string GetName()
+    + float GetPrice()
+    
+    + bool InStock()
+    + (bool, string) TryBuying() 
+    + void Fill(int quantity)
+    + void Print()
+}
+
+interface IChangeStrategy {
+    + List<Money> CalculateChange()
+}
+
+interface IAdminVendingMachine {
+    - Dictionary<float, List<Money>> changeMoney
+
+    + void ReStock(string productName, int productQuantity)
+    + List<Money> CollectMoney()
+}
+
+interface IUserVendingMachine {
+    - IChangeStrategy changeStrategy;
+
+    + Dictionary<string, Product> GetProductDetails()
+    
+    // List<Money> CalculateChange(float, List<Money>)
+    // TryBuying()
+    // List<Money> ReturnMoney()
+    + (string, List<Money>) Buy(List<Money>, int productCode)
+}
+
+IUserVendingMachine *-- IChangeStrategy
+
+class VendingMachine {
+    - List<Product> products
+    - List<Money> money
+    - lock moneyLock
+
+    + VendingMachine()
+}
+
+IAdminVendingMachine <|.. VendingMachine
+IUserVendingMachine <|.. VendingMachine
+
+class VendingMachineDemo {
+    + void Main()
+}
+
+VendingMachineDemo -- VendingMachine
+
+VendingMachine o-- Product
+VendingMachine o-- Money
+
+@enduml

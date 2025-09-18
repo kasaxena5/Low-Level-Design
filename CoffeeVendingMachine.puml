@@ -1,0 +1,110 @@
+@startuml CoffeeVendingMachine
+
+enum Ingredient {
+    MILK,
+    COFFEE_BEAN,
+    SUGAR,
+    WATER
+}
+
+enum Coin {
+    PENNY = 1,
+    NICKEL = 5,
+    DIME = 10,
+    QUARTER = 25
+}
+
+abstract class Coffee {
+    - int code
+    - int price
+    - Dictionary<Ingredient, int> recipe
+
+    + int GetPrice()
+    + void Prepare()
+    + Dictionary<Ingredient, int> GetRecipe()
+}
+
+class Cappuccino {
+}
+
+class Expresso {
+}
+
+class Latte {
+}
+
+abstract class CondimentDecorator {
+    - Coffee coffee
+}
+
+class Whip {
+}
+
+class Mocha {
+}
+
+class Soy {
+}
+
+Coffee <|-- Cappuccino
+Coffee <|-- Expresso
+Coffee <|-- Latte
+Coffee <|-- CondimentDecorator
+CondimentDecorator <|-- Whip
+CondimentDecorator <|-- Mocha
+CondimentDecorator <|-- Soy
+
+interface IEvent {
+}
+
+class OnRunningLowEvent {
+}
+
+IEvent <|.. OnRunningLowEvent
+
+class ICoffeeMachineObserver {
+    void OnEvent(IEvent event) 
+}
+
+class ICoffeeMachineState {
+    void Handle(CoffeeMachine cm)
+}
+
+class IdleState {
+}
+
+class DisplayMenuState {
+}
+
+class SelectCoffeeState {
+}
+
+class DispenseCoffeeState {
+}
+
+ICoffeeMachineObserver <|.. DisplayMenuState
+
+class CoffeeFactory {
+    + Coffee CreateCoffee(int code)
+}
+
+class CoffeeMachine {
+    - Dictionary<Ingredient, int> inventory
+    - ICoffeeMachineState state
+    - ICoffeeMachineObserver[] observers
+
+    + Dictionary<Ingredient, int> GetInventory()
+    + void UpdateInventory(Dictionary<Ingredient, int>)
+    + void NotifyObservers()
+    + void AddObserver(ICoffeeMachineObserver ob)
+    + void RemoveObserver(ICoffeeMachineObserver ob)
+
+    + void DisplayMenu()
+    + void SelectCoffee(int code)
+    + void InsertCoin(int money)
+    + void Dispense()
+}
+
+CoffeeMachine *-- ICoffeeMachineState
+
+@enduml

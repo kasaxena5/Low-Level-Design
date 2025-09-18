@@ -1,0 +1,23 @@
+@startuml LRUCache
+
+class ListNode {
+    - string key
+    - object value
+    + ListNode next
+    + ListNode prev
+
+    + ListNode(string key, object value)
+    + object GetValue()
+}
+
+class Cache {
+    - int capacity
+    - ListNode front
+    - Dictionary<string, ListNode> map
+
+    + Cache(int capacity)
+    + void put(string key, object value)
+    + object get(string key)
+}
+
+@enduml

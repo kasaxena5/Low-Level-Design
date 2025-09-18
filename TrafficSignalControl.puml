@@ -1,0 +1,78 @@
+@startuml TrafficSignalControl
+
+enum Direction {
+    North,
+    South,
+    East,
+    West
+}
+
+enum LightColor {
+    Red,
+    Yellow,
+    Green
+}
+
+
+interface ISignalState {
+    + void Handle(TrafficLight tl)
+}
+
+class GreenState {
+}
+
+class RedState {
+}
+
+class YellowState {
+}
+
+ISignalState <|.. GreenState
+ISignalState <|.. RedState
+ISignalState <|.. YellowState
+
+class TrafficLight {
+    - ISignalState currentState
+    - ISignalState nextState
+
+    + void SetInitialState(ISignalState state)
+    + void Transition()
+}
+
+TrafficLight *-- ISignalState
+
+interface IIntersectionState {
+    + void Handle(IntersectionController ic)
+}
+
+class NorthGreenState {
+}
+
+class EastGreenState {
+}
+
+class SouthGreenState {
+}
+
+class WestGreenState {
+}
+
+IIntersectionState <|.. NorthGreenState
+IIntersectionState <|.. EastGreenState
+IIntersectionState <|.. SouthGreenState
+IIntersectionState <|.. WestGreenState
+
+class IntersectionController {
+    - IIntersectionState currentState
+    - Dictionary<Direction, TrafficLight> intersections
+    - TransitionStrategy transitionStrategy
+
+    + void SetInitialState(IIntersectionState state)
+    + void Transition()
+}
+
+
+IntersectionController *-- IIntersectionState
+IntersectionController *-- TrafficLight
+
+@enduml

@@ -1,0 +1,93 @@
+@startuml TicTacToe
+
+enum Cell {
+    X,
+    O,
+    UNDEFINED
+}
+
+class CellCommand {
+    int x,
+    int y
+    Cell cell
+}
+
+class Grid {
+    - Cell[,] cells
+    - int size
+    - CellCommand[] commands
+    - bool CanMark(CellCommand command)
+
+    + Grid(int size)
+    + bool TryMarkCell(CellCommand command)
+    + Cell[,] GetCells()
+}
+
+Grid *-- Cell
+Grid *-- CellCommand
+
+interface ITicTacToeState {
+    + void Handle(TicTacToe ticTacToe)
+}
+
+class NotStartedState {
+}
+
+class XTurnState {
+}
+
+class OTurnState {
+}
+
+class CompletedState {
+}
+
+ITicTacToeState <|.. NotStartedState
+ITicTacToeState <|.. CompletedState
+ITicTacToeState <|.. XTurnState
+ITicTacToeState <|.. OTurnState
+
+class Player {
+    - string id 
+    - Cell cell
+
+    + Player(Cell cell)
+    + string GetId()
+}
+
+
+enum GameStatus {
+    NOT_STARTED,
+    IN_PROGRESS,
+    X_WINNER,
+    O_WINNER,
+    DRAW
+}
+
+class TicTacToe {
+    - ITicTacToeState state
+    - Grid grid
+    - Player xPlayer
+    - Player oPlayer
+    - GameStatus GameStatus
+
+    + TicTacToe(Player xPlayer, Player oPlayer)
+    + void DisplayGrid()
+    + GameStatus CalculateGameStatus()
+    + void StartGame()
+    + void PlayTurn(int x, int y)
+    + void ResetGame()
+}
+
+TicTacToe *-- Grid
+TicTacToe *-- Player
+TicTacToe *-- ITicTacToeState
+TicTacToe *-- GameStatus
+
+class TicTacToeDemo {
+    + void Main()
+}
+
+TicTacToeDemo -- TicTacToe
+
+@enduml

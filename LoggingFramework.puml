@@ -1,0 +1,71 @@
+@startuml LoggingFramework
+
+enum LogLevel {
+    DEBUG, 
+    INFO, 
+    WARNING, 
+    ERROR,
+    FATAL
+}
+
+class LogMessage {
+    - DateTime timeStamp
+    - LogLevel logLevel
+    - string content
+
+    + LogMessage(string content, LogLevel logLevel)
+}
+
+LogMessage *-- LogLevel
+
+interface ILogRepository {
+    + void Store(LogMessage message)
+}
+
+class ConsoleRepository {
+}
+
+class FileRepository {
+}
+
+class DatabaseRepository {
+}
+
+ILogRepository <|.. ConsoleRepository
+ILogRepository <|.. DatabaseRepository
+ILogRepository <|.. FileRepository
+
+
+class LogConfiguration {
+    + LogLevel DefaultLogLevel
+    + Dictionary<string, object> LogOptions
+}
+
+LogConfiguration *-- LogLevel
+
+class LogManager {
+    - LogManager instance
+    - LogProcessor processor
+    - List<ILogRepository> logRepositories
+    
+    + LogManager GetInstance()
+    + void Initialize(LogConfiguration logConfiguration)
+    + void Log(LogMessage logMessage)
+}
+
+class LogProcessor {
+    + Process(LogMessage logMessage, List<ILogRepository> logRepositories)
+    + void Start()
+    + void Stop()
+}
+
+LogManager o-- ILogRepository
+LogManager o-- LogProcessor
+
+class LoggingFrameworkDemo {
+    + void Main()
+}
+
+LoggingFrameworkDemo -- LogManager
+
+@enduml
